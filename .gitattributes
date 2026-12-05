@@ -1,0 +1,2 @@
+# Keep bytes identical to release-manifest.json hashes on every platform (no line-ending conversion).
+* -text
