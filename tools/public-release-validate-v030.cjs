@@ -10,8 +10,8 @@
 //   --regenerate  public tier: rebuild research data in a temporary copy of the release and of the
 //                 archived scientific package (research/SportSpace_ICSIE_2026_submission.zip) and
 //                 compare bytes with the published / archived files.
-//   --private     also rebuild the two outputs that need the private OSM inputs of this project
-//                 (planning audit v027, display data v021); project files are only read.
+//   --private     also run the two steps that need the private OSM inputs of this project (planning
+//                 audit v027, display data v021): three files, three comparisons; inputs only read.
 //   --work=DIR    parent for the temporary directory (default: OS temp); --keep leaves it in place.
 //   --out=FILE    also write the full JSON result to FILE.
 // Node 18+ standard library only (fetch for --live); no npm packages.
