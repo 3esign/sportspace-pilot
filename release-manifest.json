@@ -1,6 +1,6 @@
 {
   "schema": "sportspace-public-release/v0.30",
-  "generated_at": "2026-12-05T22:32:33.051Z",
+  "generated_at": "2026-12-05T23:05:00.359Z",
   "allowlist": [
     "index.html",
     "style.css",
@@ -123,7 +123,7 @@
     "slides/figures/v-map-traveltime.svg": "6c52942139fa495f0ef6e32416653e64000fbc1031480d111e406ee36b3e4b34",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     ".gitattributes": "59d35af8b7954bd2a29d7f7ac34b8f434de3b69926900ee89204562a8afd81dc",
-    "REPRODUCE.md": "bfcd7a721e97d95962a6b787587c0351f8821bbceef5297943b324d2665e8849"
+    "REPRODUCE.md": "73ded05c5e1fe55161e94707271404b8b545ab0ce7532cf298023e0be80c1522"
   },
   "publication_status": "published",
   "public_url": "https://3esign.github.io/sportspace-pilot/",
