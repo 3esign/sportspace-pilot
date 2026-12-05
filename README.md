@@ -19,7 +19,7 @@ The map occupies approximately 80–87% of desktop width initially; side panels 
 
 There are 20 synthetic origins, 12 routed destination candidates and 228 computed connections out of 240. The 2026 network is combined with 2021 environmental data; these are not simultaneous observations. Origins do not represent residents. Historical CAMS/ERA5 regional cells do not establish local street conditions or live air quality. Travel times, gradients and animations are model outputs. There is no validated composite health index, noise layer, field-verified navigation or numerical station validation.
 
-The paper and analytical supplement are in English. Website 0.30 presents the saved scientific outputs; the final v0.29 paper package remains unchanged. The public repository may still show an earlier release until deployment.
+The paper and analytical supplement are in English. Website 0.30 presents the saved scientific outputs; the final v0.29 paper package remains unchanged. This repository is the deployed v0.30 package; `release-manifest.json` lists every published file with its SHA-256.
 
 [Conference slides (ICSIE 2026)](slides/) · [Final paper](research/SportSpace_ICSIE_2026_FINAL.docx) · [Analytical supplement](research/SportSpace_ICSIE_2026_submission.zip) · [Displayed data](research/results.json) · [Spatial/environmental methodology](ENVIRONMENT-METHODS.md) · [Visualization methodology](VISUALIZATION-METHODS.md) · [Data licences](DATA-LICENSE.md) · [Software licence](LICENSE)
 
