@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Metadata for the SportSpace research software and public site v0.30. This cites the software, not a published paper."
+message: "Metadata for the SportSpace research software and public site v0.30, package revision 0.30.1 (Git tag v0.30.1). This cites the software, not a published paper."
 type: software
 title: "SportSpace: urban activity access explorer"
 authors:
@@ -9,8 +9,8 @@ authors:
   - family-names: "Tuzović"
     given-names: "Amra"
     affiliation: "University of Travnik, Faculty of Technical Sciences"
-version: "0.30"
-date-released: "2026-09-20"
+version: "0.30.1"
+date-released: "2026-12-06"
 url: "https://3esign.github.io/sportspace-pilot/"
 repository-code: "https://github.com/3esign/sportspace-pilot"
 license-url: "https://github.com/3esign/sportspace-pilot/blob/main/LICENSE"

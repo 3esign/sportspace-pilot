@@ -6,6 +6,8 @@
 //   standalone  tools/ sits inside the published package (release-manifest.json one level up), e.g. a
 //               clone or ZIP of https://github.com/3esign/sportspace-pilot. Nothing is written into
 //               the package; pass --out=FILE to save the JSON result. --private is not available.
+// Every run also checks display fidelity with the shipped tools/display-fidelity-v030.cjs: the drawn
+// routes and the planning counts on the page against the published routing result (package files only).
 //   --live        download every allowlisted file from the public site and compare SHA-256.
 //   --regenerate  public tier: rebuild research data in a temporary copy of the release and of the
 //                 archived scientific package (research/SportSpace_ICSIE_2026_submission.zip) and
@@ -50,6 +52,15 @@ function unzip(buf, dest) {
     fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, data); names.push(name);
   }
   return names;
+}
+
+// Display fidelity: runs the package's own tools/display-fidelity-v030.cjs on the package files.
+function fidelity() {
+  const script = path.join(REL, 'tools/display-fidelity-v030.cjs');
+  if (!fs.existsSync(script)) return { ok: false, error: 'tools/display-fidelity-v030.cjs missing from the release' };
+  const r = spawnSync(process.execPath, [script, '--site=' + REL], { encoding: 'utf8', maxBuffer: 64 << 20 });
+  try { const o = JSON.parse(r.stdout); delete o.site; return { exit_code: r.status, ...o, ok: o.ok === true && r.status === 0 }; }
+  catch { return { ok: false, exit_code: r.status, error: String(r.stderr || r.error || 'no output').slice(-400) }; }
 }
 
 // Runs a project/archived Node script with a clean SPORTSPACE_* environment.
@@ -155,6 +166,8 @@ function regenerate() {
   const extra = [];
   (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name), r = path.relative(REL, p).split(path.sep).join('/'); if (e.isDirectory()) { if (e.name !== '.git') walk(p); } else if (r !== 'release-manifest.json' && !manifest.allowlist.includes(r)) extra.push(r); } })(REL);
   const out = { schema: 'sportspace-release-verification/v0.30', mode: standalone ? 'standalone' : 'project', checked_at: new Date().toISOString(), manifest_generated_at: manifest.generated_at, manifest_sha256: sha(fs.readFileSync(path.join(REL, 'release-manifest.json'))), files: manifest.allowlist.length, local_ok: local.ok, local_failures: local.bad, files_outside_allowlist: extra };
+  // Fidelity only makes sense on a release whose local bytes match the manifest.
+  out.display_fidelity = local.bad.length ? { ok: false, error: 'local release does not match manifest; fidelity check skipped' } : fidelity();
   if (live) {
     const res = { ok: 0, bad: [] };
     const targets = [...manifest.allowlist.map(f => [f, manifest.hashes[f]]), ['release-manifest.json', out.manifest_sha256]];
@@ -170,12 +183,12 @@ function regenerate() {
   }
   // Regeneration only makes sense on a release whose local bytes match the manifest.
   if (regen) out.regeneration = local.bad.length ? { ok: false, error: 'local release does not match manifest; regeneration skipped' } : regenerate();
-  out.ok = local.bad.length === 0 && extra.length === 0 && (!live || out.live_failures.length === 0) && (!regen || out.regeneration.ok);
+  out.ok = local.bad.length === 0 && extra.length === 0 && out.display_fidelity.ok && (!live || out.live_failures.length === 0) && (!regen || out.regeneration.ok);
   if (local.bad.some(b => b.problem === 'hash')) out.hint = 'Hash differences in text files usually mean line-ending conversion (git core.autocrlf). The package ships .gitattributes "* -text"; re-clone with: git clone -c core.autocrlf=false, or use the GitHub ZIP download.';
   const json = JSON.stringify(out, null, 2) + '\n';
   if (!standalone) { fs.mkdirSync(path.join(ROOT, 'review/v030'), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'review/v030/release-verification.json'), json); }
   if (outArg) fs.writeFileSync(path.resolve(outArg), json);
   const g = out.regeneration, failed = g ? [...(g.public?.checks || []), ...(g.private?.checks || [])].filter(c => !c.identical) : [];
-  console.log(JSON.stringify({ ok: out.ok, mode: out.mode, files: out.files, local_ok: out.local_ok, live_ok: out.live_ok, live_checked: out.live_checked, regeneration: g && { ok: g.ok, identical: g.identical, checks: g.checks, masked: g.masked_timestamp_fields, error: g.error }, failures: [...local.bad, ...extra, ...(out.live_failures || []), ...failed].slice(0, 10) }));
+  console.log(JSON.stringify({ ok: out.ok, mode: out.mode, files: out.files, local_ok: out.local_ok, display_fidelity: { ok: out.display_fidelity.ok, routes: out.display_fidelity.routes, max_route_difference_m: out.display_fidelity.max_route_difference_m, planning_combinations: out.display_fidelity.planning_combinations, failed: out.display_fidelity.failed, error: out.display_fidelity.error }, live_ok: out.live_ok, live_checked: out.live_checked, regeneration: g && { ok: g.ok, identical: g.identical, checks: g.checks, masked: g.masked_timestamp_fields, error: g.error }, failures: [...local.bad, ...extra, ...(out.display_fidelity.ok ? [] : [{ display_fidelity: out.display_fidelity.error || out.display_fidelity.failed }]), ...(out.live_failures || []), ...failed].slice(0, 10) }));
   process.exit(out.ok ? 0 : 1);
 })();

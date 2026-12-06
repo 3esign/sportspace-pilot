@@ -1,6 +1,6 @@
 {
   "schema": "sportspace-public-release/v0.30",
-  "generated_at": "2026-12-05T23:12:58.805Z",
+  "generated_at": "2026-12-06T07:55:59.610Z",
   "allowlist": [
     "index.html",
     "style.css",
@@ -44,6 +44,7 @@
     "CITATION.cff",
     "tools/research-site-data-v030.cjs",
     "tools/public-release-validate-v030.cjs",
+    "tools/display-fidelity-v030.cjs",
     "data/processed/science/v025/summary.json",
     "data/processed/science/v025/e3-temporal.json",
     "data/processed/science/v025/meteorology.json",
@@ -103,9 +104,10 @@
     "research/planning-map.png": "64f1df01b1066b94d31a232af2fd7856474a7937e281eba5713f397b6d419d41",
     "research/results.json": "7868462b31490ccb04a5ce76787cee192b52486996710561ea73ab9eee1f3d9a",
     "AUTHORS.md": "014f0bd21c1f62df8e66f1a7d346776b4fe5de805b7fc7a8a3121a40e97293e2",
-    "CITATION.cff": "3ccc9e92df3f869e88f978c99aa8f28029009b3223c85a17de84beac80eb9a17",
+    "CITATION.cff": "26c9351c125d95602cc308b9a217d0c2dde72d9d724e100031270165ac97d5bf",
     "tools/research-site-data-v030.cjs": "f0a8dfd93199f1514d521b1912e0c6619dfc5022328e0c966244a7c7d320c51e",
-    "tools/public-release-validate-v030.cjs": "3529a1219ffdc9f3d0e9f2329c8ffdd9341b14a5d1af26e40e6355d871752e85",
+    "tools/public-release-validate-v030.cjs": "105a734cedfb0513866f319c4ac414a73cfabcdfcfbf2ca752f65ab682468a25",
+    "tools/display-fidelity-v030.cjs": "4f0e1069723578196bedcc59ec264c05334999f07ae7b496b34054db04cd8bd4",
     "data/processed/science/v025/summary.json": "c9f41004775b617714fe75cfe0ed5c2a9edc7b2945b4d85184c6bbddc078fc1f",
     "data/processed/science/v025/e3-temporal.json": "67eb85b17e0b8f4016c8a944f7582b604c57f871c35823b8ecc878a82c4012f2",
     "data/processed/science/v025/meteorology.json": "36b258456bf883cabb7b81f93ce160266961e853dcbb6f0a0acb39c78755bc23",
@@ -123,14 +125,15 @@
     "slides/figures/v-map-traveltime.svg": "6c52942139fa495f0ef6e32416653e64000fbc1031480d111e406ee36b3e4b34",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     ".gitattributes": "59d35af8b7954bd2a29d7f7ac34b8f434de3b69926900ee89204562a8afd81dc",
-    "REPRODUCE.md": "95723fa628799650cfb7a9798ec4f56f1ce4e233e3778054b6604e6e754981ed"
+    "REPRODUCE.md": "ef0412b8796987cfb87e2466261c51bea9ee4c1aa60397c558b0a32a21b46e53"
   },
   "publication_status": "published",
   "public_url": "https://3esign.github.io/sportspace-pilot/",
   "public_repository": "https://github.com/3esign/sportspace-pilot",
   "first_published": "2026-09-20",
   "conference_slides": "slides/ (ICSIE 2026; build-visuals.js stays in the project repository)",
-  "verification": "node tools/public-release-validate-v030.cjs [--live] [--regenerate] (runs inside this package; see REPRODUCE.md)",
+  "verification": "node tools/public-release-validate-v030.cjs [--live] [--regenerate] (runs inside this package, includes tools/display-fidelity-v030.cjs; see REPRODUCE.md)",
+  "release_tag": "v0.30.1",
   "scientific_package": "v0.29 unchanged",
   "research_inputs_included": true
 }
