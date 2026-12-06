@@ -25,7 +25,7 @@ const args = process.argv.slice(2), live = args.includes('--live'), priv = args.
 const outArg = (args.find(a => a.startsWith('--out=')) || '').slice(6);
 if (standalone && priv) { console.error('--private needs the private OSM inputs of the project; run it from the project repository.'); process.exit(2); }
 const regen = priv || args.includes('--regenerate'), keep = args.includes('--keep');
-const workParent = (args.find(a => a.startsWith('--work=')) || '').slice(7) || os.tmpdir();
+const workParent = path.resolve((args.find(a => a.startsWith('--work=')) || '').slice(7) || os.tmpdir());
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const manifest = JSON.parse(fs.readFileSync(path.join(REL, 'release-manifest.json'), 'utf8'));
 const base = (manifest.public_url || 'https://3esign.github.io/sportspace-pilot/').replace(/\/?$/, '/');

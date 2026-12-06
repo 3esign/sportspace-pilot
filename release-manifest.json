@@ -1,6 +1,6 @@
 {
   "schema": "sportspace-public-release/v0.30",
-  "generated_at": "2026-12-06T07:55:59.610Z",
+  "generated_at": "2026-12-06T07:58:29.083Z",
   "allowlist": [
     "index.html",
     "style.css",
@@ -104,9 +104,9 @@
     "research/planning-map.png": "64f1df01b1066b94d31a232af2fd7856474a7937e281eba5713f397b6d419d41",
     "research/results.json": "7868462b31490ccb04a5ce76787cee192b52486996710561ea73ab9eee1f3d9a",
     "AUTHORS.md": "014f0bd21c1f62df8e66f1a7d346776b4fe5de805b7fc7a8a3121a40e97293e2",
-    "CITATION.cff": "26c9351c125d95602cc308b9a217d0c2dde72d9d724e100031270165ac97d5bf",
+    "CITATION.cff": "97d1f6c5f6ef5327e017e7fb184b39a1e1fc6151ecf3bbdc6ab71efa6b034b78",
     "tools/research-site-data-v030.cjs": "f0a8dfd93199f1514d521b1912e0c6619dfc5022328e0c966244a7c7d320c51e",
-    "tools/public-release-validate-v030.cjs": "105a734cedfb0513866f319c4ac414a73cfabcdfcfbf2ca752f65ab682468a25",
+    "tools/public-release-validate-v030.cjs": "20c54aa3788dc2161f77bd915f1cd908a8808f5f3c543fa852b2b1762efbe0e5",
     "tools/display-fidelity-v030.cjs": "4f0e1069723578196bedcc59ec264c05334999f07ae7b496b34054db04cd8bd4",
     "data/processed/science/v025/summary.json": "c9f41004775b617714fe75cfe0ed5c2a9edc7b2945b4d85184c6bbddc078fc1f",
     "data/processed/science/v025/e3-temporal.json": "67eb85b17e0b8f4016c8a944f7582b604c57f871c35823b8ecc878a82c4012f2",
@@ -133,7 +133,7 @@
   "first_published": "2026-09-20",
   "conference_slides": "slides/ (ICSIE 2026; build-visuals.js stays in the project repository)",
   "verification": "node tools/public-release-validate-v030.cjs [--live] [--regenerate] (runs inside this package, includes tools/display-fidelity-v030.cjs; see REPRODUCE.md)",
-  "release_tag": "v0.30.1",
+  "release_tag": "v0.30.2",
   "scientific_package": "v0.29 unchanged",
   "research_inputs_included": true
 }
